@@ -1,27 +1,243 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sigkill Studios</title>
-    <meta name="description" content="Sigkill Studios creates emotionally resonant indie games with stunning hand-painted visuals. Where stories breathe and colors sing." />
-    <meta name="author" content="Sigkill Studios" />
-    <meta name="keywords" content="indie games, artistic games, emotional games, watercolor games, Sigkill Studios" />
-    <link rel="canonical" href="https://sigkill.studio" />
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sigkill Studios</title>
+<meta name="description" content="Sigkill Studios is a small indie studio making cozy games: Kudaketa Kakera (out now on Google Play), Paint Shots (January 2027) and Low Tide (in development).">
+<meta name="author" content="Sigkill Studios">
+<link rel="canonical" href="https://sigkillstudios.com/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#fdfbf6">
+<meta property="og:title" content="Sigkill Studios">
+<meta property="og:description" content="Little games, big hearts. Cozy indie games from Sigkill Studios.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sigkillstudios.com/">
+<meta property="og:image" content="https://sigkillstudios.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sigkillstudios.com/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Karla:wght@400;600&display=swap">
+<style>
+/* VOICE cozy, handmade, playful
+   IDEA a sketchbook page with taped photo notes you can pick up and turn over
+   PICTURE the three taped polaroids; each flips to its back
+   COLOUR lined paper, ink, highlighter yellow, red-orange pencil
+   TYPE Gaegu handwriting for headings and notes, Karla for reading */
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;font:17px/1.6 Karla,sans-serif;color:#2c2a3a;overflow-x:clip;background:#fdfbf6 repeating-linear-gradient(0deg,transparent 0 31px,#e6eef7 31px 32px)}
+body::before{content:"";position:fixed;inset:0 auto 0 64px;width:2px;background:#f5b5b5;z-index:-1}
+:focus-visible{outline:3px solid #d9480f;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:baseline;padding:22px 5vw 0 110px;font:700 1.85rem Gaegu}
+nav a{color:inherit}.brand{font-size:clamp(2.2rem,3.6vw,3rem);line-height:1}nav .links{display:flex;gap:28px}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:5vw;align-items:center;padding:40px 5vw 60px 110px;min-height:86vh}
+h1{font:700 clamp(3rem,6.2vw,5.8rem)/.95 Gaegu;margin:0;letter-spacing:-.02em}
+.hl{background:linear-gradient(transparent 55%,#ffd27a 55% 88%,transparent 88%)}
+.hero p{font-size:1.2rem;max-width:32ch}
+.note{font:700 1.5rem Gaegu;color:#d9480f;transform:rotate(-4deg);display:inline-block;margin-top:14px}
+.board{position:relative;height:720px}
+.pol{position:absolute;display:block;background:#fff;padding:10px 10px 44px;border:0;cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s;text-align:left;font:inherit;color:inherit}
+.pol:hover{box-shadow:0 18px 30px -12px rgba(0,0,0,.45)}
+.pol img{display:block;width:100%;aspect-ratio:900/657;object-fit:cover}
+.pol span{position:absolute;left:12px;bottom:8px;font:700 1.4rem Gaegu}
+.pol::before,.card .front::before{content:"";position:absolute;top:-12px;left:38%;width:80px;height:24px;background:rgba(255,210,122,.7);transform:rotate(-4deg);z-index:1}
+.p1{left:-6%;top:0;width:58%;--r:-5deg}.p2{right:-6%;top:8%;width:58%;--r:4deg;z-index:2}.p3{left:4%;top:50%;width:58%;--r:-2deg}
+.pol{transform:rotate(var(--r))}.pol:hover{transform:rotate(var(--r)) translateY(-6px)}
+.pol.lifted{visibility:hidden}
+.brush{position:absolute;right:14%;bottom:4%;width:110px;transform:rotate(12deg);pointer-events:none}
+.hint{position:absolute;right:2%;bottom:-6px;font:700 1.3rem Gaegu;color:#5a4ad1;transform:rotate(-3deg)}
+svg.arrow{position:absolute;left:-90px;top:46%;width:90px;color:#2c2a3a}
+.list{padding:30px 5vw 40px 110px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.list h2{font:700 2.1rem Gaegu;margin:0}.d{font:700 1.25rem Gaegu;color:#d9480f}
+.list p{margin:4px 0 10px}
+.more{font:700 1.3rem Gaegu;color:#2c2a3a;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+footer{padding:30px 5vw 50px 110px}
+footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 
-    <meta property="og:title" content="Sigkill Studios" />
-    <meta property="og:description" content="We create emotionally resonant indie games with stunning hand-painted visuals." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+/* paint reveal */
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:5vw;align-items:center;padding:50px 5vw 70px 110px}
+.try h2{font:700 clamp(2.2rem,4vw,3.2rem)/1 Gaegu;margin:0}.try p{max-width:34ch}
+.meter{display:flex;align-items:center;gap:12px;margin-top:14px;font:700 1.35rem Gaegu}
+.meter i{display:block;width:140px;height:12px;border-radius:99px;background:#e6e2d8;overflow:hidden}
+.meter i b{display:block;height:100%;width:0;background:#f06a21;border-radius:inherit;transition:width .4s}
+.sheet{position:relative;background:#fff;padding:12px;box-shadow:0 14px 30px -14px rgba(0,0,0,.4);transform:rotate(1.5deg)}
+.sheet::before,.sheet::after{content:"";position:absolute;top:-12px;width:90px;height:24px;background:rgba(255,210,122,.75);z-index:4}
+.sheet::before{left:-14px;transform:rotate(-35deg)}.sheet::after{right:-14px;transform:rotate(35deg)}
+.cv{position:relative;aspect-ratio:1400/1089;overflow:hidden;cursor:crosshair;touch-action:manipulation;user-select:none}
+.cv>#art,.cv canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv .fx{pointer-events:none;mix-blend-mode:multiply}
+.ball{position:absolute;width:56px;height:auto;margin:-13px 0 0 -46px;transform-origin:46px 13px;pointer-events:none;z-index:3;animation:fly .32s cubic-bezier(.3,.1,.6,1) forwards}
+@keyframes fly{from{left:1%;top:99%;transform:rotate(var(--a)) scale(.6)}to{left:var(--tx);top:var(--ty);transform:rotate(var(--a))}}
+.sling{position:absolute;width:clamp(100px,12vw,170px);left:clamp(-80px,-5vw,-40px);bottom:-36px;transform:rotate(-38deg);pointer-events:none;z-index:5;filter:drop-shadow(0 8px 8px rgba(0,0,0,.25))}
+.again{font:700 1.3rem Gaegu;color:#d9480f;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;min-height:44px}
+@media(max-width:800px){.try{grid-template-columns:1fr;padding-left:84px}}
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@SigkillStudios" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-    <script type="module" crossorigin src="./assets/index-CeJMwQOj.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-q6qxRSFA.css">
-  </head>
+/* flip card */
+.veil{position:fixed;inset:0;background:rgba(44,42,58,.45);backdrop-filter:blur(2px);opacity:0;transition:opacity .35s;z-index:20}
+.veil.on{opacity:1}
+.stage{position:fixed;inset:0;display:grid;place-items:center;z-index:21;perspective:1800px;pointer-events:none}
+.card{position:relative;width:min(1040px,94vw);height:min(660px,92vh);transform-style:preserve-3d;pointer-events:auto}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fffdf8;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.front{padding:16px 16px 70px;background:#fff}.front img{width:100%;height:100%;object-fit:contain;background:#fff}
+.front span{position:absolute;left:20px;bottom:16px;font:700 2rem Gaegu}
+.back{transform:rotateY(180deg);padding:clamp(18px,3vw,34px);overflow:auto;display:flex;flex-direction:column;background:#fffdf8 repeating-linear-gradient(0deg,transparent 0 31px,#eef2f8 31px 32px)}
+.back h3{font:700 clamp(2rem,4vw,2.8rem)/1 Gaegu;margin:0}
+.back .d{display:block;margin:4px 0 8px}
+.back p{margin:0;max-width:60ch}
+.media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.3fr);gap:16px;margin-top:18px;flex:none}
+.sw{position:relative}
+.shots{position:absolute;inset:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;justify-items:stretch}
+.shots img{height:100%;width:100%;object-fit:cover;background:#fff;padding:5px;box-shadow:0 6px 12px -6px rgba(0,0,0,.35)}
+.shots img:nth-child(1){transform:rotate(-1.5deg)}.shots img:nth-child(3){transform:rotate(1.2deg)}
+.video{position:relative;aspect-ratio:16/9;width:100%;background:#2c2a3a;border-radius:6px;overflow:hidden;display:grid;place-items:center;color:#fdfbf6}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .soon{font:700 clamp(1.5rem,4vw,2.2rem) Gaegu;transform:rotate(-3deg);text-align:center;padding:0 12px}
+.play{all:unset;cursor:pointer;display:grid;place-items:center;gap:8px;font:700 1.6rem Gaegu;color:#fdfbf6;text-align:center;width:100%;height:100%}
+.play b{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:#d9480f;font-size:2rem}
+.play:focus-visible{outline:3px solid #ffd27a;outline-offset:-6px}
+.yt{display:inline-block;margin-top:8px;font-weight:600;color:#d9480f}
+.row{flex:none;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:14px}
+.btn{font:700 1.25rem Gaegu;background:#2c2a3a;color:#fdfbf6;border:0;border-radius:999px;padding:8px 18px;text-decoration:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.close{position:absolute;top:10px;right:12px;font:700 1.6rem Gaegu;background:#ffd27a;border:0;border-radius:999px;width:44px;height:44px;cursor:pointer}
+@media(max-width:800px){
+ nav{padding-left:84px;font-size:1.6rem}
+ .hero,.list{grid-template-columns:1fr;padding-left:84px}footer{padding-left:84px}svg.arrow{display:none}
+ nav{flex-wrap:nowrap;align-items:center;gap:14px;padding-right:16px}.brand{font-size:1.6rem;white-space:nowrap}nav .links a{font-size:1.4rem}.p1{left:0}.p2{right:0}.meter{font-size:1.15rem;white-space:nowrap}.meter i{width:100px}
+ .board{height:clamp(300px,82vw,520px)}.pol{padding:7px 7px 32px}.pol span{font-size:1.05rem;left:8px;bottom:5px;white-space:nowrap}.brush{width:70px;right:4%;bottom:6%}.hint{bottom:-14px}
+ .media{grid-template-columns:1fr}.sw{position:static}.shots{position:static;grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}.shots img{width:100%;height:auto}
+}
+</style></head><body>
+<nav><span class="brand">sigkill studios</span><span class="links"><a href="#hi">say hi</a></span></nav>
+<section class="hero"><div><h1>Little games,<br><span class="hl">big hearts.</span></h1>
+<p>We're Sigkill Studios. We doodle, paint and code cozy games, and right now our sketchbook is full of two new ones.</p>
+<span class="note">psst, the brush is called Paint Shots ↘</span></div>
+<div class="board" id="board">
+<svg class="arrow" viewBox="0 0 90 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 30 C30 4 55 4 80 22"/><path d="M70 12 L82 23 L68 28"/></svg>
+<button class="pol p1" data-g="kk" aria-label="Kudaketa Kakera: show details"><img src="img/jpkk-cover.webp" alt=""><span>out now :)</span></button>
+<button class="pol p2" data-g="ps" aria-label="Paint Shots: show details"><img src="img/ps-key-art.webp" alt="" style="object-position:20% 50%"><span>Paint Shots, Jan '27!</span></button>
+<button class="pol p3" data-g="lt" aria-label="Low Tide: show details"><img src="img/lt-shore.webp" alt=""><span>Low Tide (wip)</span></button>
+<img class="brush" src="img/ps-brush.webp" alt="">
+<span class="hint">tap a photo to flip it</span>
+</div></section>
 
-  <body>
-    <div id="root"></div>
-  </body>
-</html>
+<section class="list" id="games">
+<div><h2>Kudaketa Kakera</h2><span class="d">on Google Play</span><p>Calm jigsaw puzzles inspired by Japanese art.</p><button class="more" data-g="kk">take a look</button></div>
+<div><h2>Paint Shots</h2><span class="d">January 2027</span><p>Slingshot a tiny paintbrush across a blank canvas to uncover hidden paintings.</p><button class="more" data-g="ps">take a look</button></div>
+<div><h2>Low Tide</h2><span class="d">in development</span><p>Survive on a cold island with a crab buddy, and watch the colours come back.</p><button class="more" data-g="lt">take a look</button></div>
+</section>
+<section class="try" id="try"><div><h2>try it: throw some paint</h2>
+<p>This page is blank. Tap it to fling paint and uncover the painting underneath, just like in Paint Shots.</p>
+<div class="meter" aria-live="polite"><i><b id="mb"></b></i><span id="mt">0% uncovered</span></div>
+<button class="again" id="again" hidden>paint the next one</button></div>
+<div class="sheet"><div class="cv" id="cv" role="button" tabindex="0" aria-label="Throw paint at the blank page">
+<img id="art" src="img/ps-painting-53.webp" alt="Painting of a cottage by an autumn lake"><canvas id="cover" aria-hidden="true"></canvas><canvas id="fx" class="fx" aria-hidden="true"></canvas></div>
+<img class="sling" src="img/ps-brush-sling.webp" alt=""></div></section>
+<footer id="hi"><h2>say hi</h2><p>Questions, ideas or fan art: write to <a href="mailto:sigkillstudios@gmail.com">sigkillstudios@gmail.com</a>. We also post on <a href="https://www.youtube.com/@SigkillStudios" target="_blank" rel="noopener">YouTube</a>.</p></footer>
+
+<div class="veil" id="veil" hidden></div>
+<div class="stage" id="stage" hidden>
+<div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="ct">
+<div class="face front" id="front"><img id="fimg" alt=""><span id="fcap"></span></div>
+<div class="face back"><button class="close" id="close" aria-label="Close">×</button><div id="body"></div></div>
+</div></div>
+
+<script>{
+const games={
+ kk:{name:"Kudaketa Kakera",status:"out now on Google Play",front:"img/jpkk-cover.webp",cap:"out now :)",
+  desc:"Our first game. Relax with calm jigsaw puzzles inspired by Japanese art, nature and culture: misty rivers, shrines by the sea and old temples.",
+  shots:[["img/jp-boats.webp","Boats on a misty river"],["img/jp-green.webp","A shrine gate standing in the sea"],["img/jp-temple.webp","An old temple at sunset"]],
+  video:"FxiL_iJYZpc",link:["Get it on Google Play","https://play.google.com/store/apps/details?id=com.sigkillstudios.jigsawpuzzle"]},
+ ps:{name:"Paint Shots",status:"out January 2027",front:"img/ps-key-art.webp",cap:"Paint Shots, Jan '27!",
+  desc:"You're a very small, very brave paintbrush. Pull back the slingshot, fling yourself across a blank canvas and splash through targets to uncover the painting hiding underneath.",
+  shots:[["img/ps-painting-30.webp","Old bicycle under climbing vines","50% 85%"],["img/ps-teddy.webp","A teddy bear in warm sunlight","72% 55%"],["img/ps-painting-53.webp","Cottage by an autumn lake"]]},
+ lt:{name:"Low Tide",status:"in development",front:"img/lt-shore.webp",cap:"Low Tide (wip)",
+  desc:"A night flight goes down in a storm and you wash up on a cold volcanic island. Scavenge the wreck, fish below the waterline and befriend a shore crab. The better you live, the warmer the island's colours become.",
+  shots:[["img/lt-swim.webp","Swimming out of the sunken plane"],["img/lt-island.webp","The island from above"],["img/lt-cave.webp","Sheltering in a cave from the rain","40% 60%"]]}
+};
+const $=id=>document.getElementById(id);
+const veil=$("veil"),stage=$("stage"),card=$("card"),body=$("body");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let open=null,opener=null,source=null;
+function el(tag,props,kids){const e=document.createElement(tag);Object.assign(e,props||{});(kids||[]).forEach(k=>e.append(k));return e}
+function fill(g){
+ body.replaceChildren();
+ body.append(el("h3",{id:"ct",textContent:g.name}),el("span",{className:"d",textContent:g.status}),el("p",{textContent:g.desc}));
+ const s=el("div",{className:"shots"});g.shots.forEach(([src,alt,pos])=>{const i=el("img",{src,alt,loading:"lazy"});if(pos)i.style.objectPosition=pos;s.append(i)});
+ const v=el("div",{className:"video"});
+ if(g.video){
+  const b=el("button",{className:"play",type:"button"},[el("b",{textContent:"▶"}),el("span",{textContent:"Watch the playthrough"})]);
+  b.addEventListener("click",()=>{v.replaceChildren(el("iframe",{src:"https://www.youtube-nocookie.com/embed/"+g.video+"?autoplay=1",title:g.name+" playthrough",allow:"autoplay; encrypted-media; picture-in-picture",allowFullscreen:true}))});
+  v.append(b);
+ } else v.append(el("span",{className:"soon",textContent:"Playthrough: Coming Soon"}));
+ body.append(el("div",{className:"media"},[v,el("div",{className:"sw"},[s])]));
+ const r=el("div",{className:"row"});
+ if(g.link)r.append(el("a",{className:"btn",href:g.link[1],target:"_blank",rel:"noopener",textContent:g.link[0]}));
+ if(r.children.length)body.append(r);
+}
+function show(key,btn){
+ const g=games[key];if(!g)return;open=key;opener=btn;
+ source=document.querySelector('.pol[data-g="'+key+'"]');
+ $("fimg").src=g.front;$("fcap").textContent=g.cap;fill(g);
+ veil.hidden=false;stage.hidden=false;document.body.style.overflow="hidden";
+ requestAnimationFrame(()=>veil.classList.add("on"));
+ const end="rotateY(180deg)";
+ if(reduce){card.style.transform=end;$("close").focus();return}
+ const from=source.getBoundingClientRect(),to=card.getBoundingClientRect();
+ const dx=from.left+from.width/2-(to.left+to.width/2),dy=from.top+from.height/2-(to.top+to.height/2);
+ const sx=from.width/to.width,sy=from.height/to.height;
+ source.classList.add("lifted");
+ card.animate([
+  {transform:`translate(${dx}px,${dy}px) scale(${sx},${sy}) rotate(${getComputedStyle(source).getPropertyValue("--r")||"0deg"})`},
+  {transform:"translate(0,0) scale(1.04) rotateY(0deg)",offset:.45},
+  {transform:end}],{duration:900,easing:"cubic-bezier(.3,.1,.2,1)",fill:"forwards"}).onfinish=()=>{card.style.transform=end;$("close").focus()};
+}
+function hide(){
+ if(!open)return;
+ const done=()=>{veil.hidden=true;stage.hidden=true;card.getAnimations().forEach(a=>a.cancel());card.style.transform="";source&&source.classList.remove("lifted");body.replaceChildren();document.body.style.overflow="";opener&&opener.focus();open=null};
+ veil.classList.remove("on");
+ if(reduce||!source){done();return}
+ const from=source.getBoundingClientRect(),to=card.getBoundingClientRect();
+ const dx=from.left+from.width/2-(to.left+to.width/2),dy=from.top+from.height/2-(to.top+to.height/2);
+ card.getAnimations().forEach(a=>a.cancel());
+ card.animate([{transform:"rotateY(180deg)"},{transform:"rotateY(0deg) scale(1.02)",offset:.5},{transform:`translate(${dx}px,${dy}px) scale(${from.width/to.width},${from.height/to.height})`}],{duration:700,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"}).onfinish=done;
+}
+document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.g,b)));
+$("close").addEventListener("click",hide);veil.addEventListener("click",hide);
+stage.addEventListener("click",e=>{if(e.target===stage)hide()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hide();if(e.key==="Tab"&&open){const f=[...card.querySelectorAll(".back button,.back a")];if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+}</script>
+<script>{
+const arts=[["img/ps-painting-53.webp","Painting of a cottage by an autumn lake"],["img/ps-painting-30.webp","Watercolour of an old bicycle under vines"],["img/ps-teddy.webp","Watercolour of a teddy bear in warm sunlight"]];
+const COLORS=["#F06A21","#A98BD9","#3CC7A8","#F2B632","#E2457A"],MW=72,MH=56,DONE=.8;
+const cv=document.getElementById("cv"),cover=document.getElementById("cover"),fx=document.getElementById("fx"),art=document.getElementById("art");
+const mb=document.getElementById("mb"),mt=document.getElementById("mt"),again=document.getElementById("again");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mask=document.createElement("canvas");mask.width=MW;mask.height=MH;
+let splats=[],shots=0,idx=0,W=0,H=0;
+function rng(seed){let s=seed;return()=>{s=s*16807%2147483647;return(s-1)/2147483646}}
+function splat(c,x,y,r0,seed,g){const R=rng(seed),r=r0*g,n=22,rad=Array.from({length:n},()=>.72+R()*.42);c.beginPath();
+ for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,rr=r*rad[i%n],px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;if(!i)c.moveTo(px,py);else{const pa=(i-.5)/n*Math.PI*2,pr=r*(rad[(i-1)%n]+rad[i%n])*.55;c.quadraticCurveTo(x+Math.cos(pa)*pr,y+Math.sin(pa)*pr,px,py)}}
+ c.fill();const d=7+Math.floor(R()*6);for(let i=0;i<d;i++){const a=R()*Math.PI*2,dd=r*(1.05+R()*.75);c.beginPath();c.arc(x+Math.cos(a)*dd,y+Math.sin(a)*dd,Math.max(.1,r0*(.04+R()*.1)*g),0,Math.PI*2);c.fill()}
+ const k=2+Math.floor(R()*3);for(let i=0;i<k;i++){const dx=x+(R()-.5)*r*1.2,w=r0*(.08+R()*.08),len=r*(.5+R()*.9);c.beginPath();c.roundRect(dx-w/2,y,w,r*.6+len,w/2);c.fill()}}
+function paintCover(){W=cv.clientWidth;H=cv.clientHeight;const dpr=Math.min(devicePixelRatio||1,2);
+ for(const c of [cover,fx]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.getContext("2d").setTransform(dpr,0,0,dpr,0,0)}
+ const c=cover.getContext("2d");c.globalCompositeOperation="source-over";c.fillStyle="#fffdf8";c.fillRect(0,0,W,H);
+ const L=rng(7);c.strokeStyle="rgba(44,42,58,.08)";c.lineWidth=1;for(let i=0;i<40;i++){c.beginPath();const y=L()*H;c.moveTo(L()*W*.3,y);c.lineTo(W*(.5+L()*.5),y+(L()-.5)*14);c.stroke()}
+ c.font="700 "+Math.round(W/22)+"px Gaegu, cursive";c.fillStyle="rgba(44,42,58,.35)";c.textAlign="center";c.fillText("tap anywhere to throw paint",W/2,H/2);
+ c.globalCompositeOperation="destination-out";c.fillStyle="#000";for(const s of splats)splat(c,s.x*W,s.y*H,s.r*W,s.seed,1)}
+function measure(){const c=mask.getContext("2d",{willReadFrequently:true});c.clearRect(0,0,MW,MH);c.fillStyle="#000";
+ for(const s of splats)splat(c,s.x*MW,s.y*MH,s.r*MW,s.seed,1);const d=c.getImageData(0,0,MW,MH).data;let h=0;for(let i=3;i<d.length;i+=4)if(d[i]>100)h++;
+ const v=h/(MW*MH),pct=Math.min(100,Math.round(v*100));mb.style.width=Math.min(100,v/DONE*100)+"%";
+ if(v>=DONE){mt.textContent="painting uncovered!";again.hidden=false}else mt.textContent=pct+"% uncovered"}
+function hit(nx,ny,anim){const s={x:nx,y:ny,r:.09+Math.random()*.06,seed:1+Math.floor(Math.random()*1e6)};splats.push(s);
+ const col=COLORS[shots++%COLORS.length],c=cover.getContext("2d"),f=fx.getContext("2d");c.globalCompositeOperation="destination-out";c.fillStyle="#000";
+ if(!anim){splat(c,s.x*W,s.y*H,s.r*W,s.seed,1);measure();return}
+ const t0=performance.now(),G=260,F=700;const tick=t=>{const e=t-t0,g=Math.max(0,Math.min(1,e/G)),ea=1-Math.pow(1-g,3);
+  f.clearRect(0,0,W,H);if(e<G+F){f.globalAlpha=e<G?.95:.95*(1-(e-G)/F);f.fillStyle=col;splat(f,s.x*W,s.y*H,s.r*W,s.seed,Math.max(.01,ea));f.globalAlpha=1}
+  splat(c,s.x*W,s.y*H,s.r*W,s.seed,Math.max(.01,ea));if(e<G+F)requestAnimationFrame(tick);else measure()};requestAnimationFrame(tick)}
+function shoot(nx,ny){if(reduce){hit(nx,ny,false);return}const b=document.createElement("img");b.src="img/ps-paintball.webp";b.alt="";b.className="ball";
+ b.style.setProperty("--tx",nx*100+"%");b.style.setProperty("--ty",ny*100+"%");b.style.setProperty("--a",Math.atan2((ny-.99)*cv.clientHeight,(nx-.01)*cv.clientWidth)+"rad");cv.append(b);setTimeout(()=>{b.remove();hit(nx,ny,true)},320)}
+cv.addEventListener("pointerdown",e=>{const r=cv.getBoundingClientRect();shoot((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)});
+cv.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();shoot(.15+Math.random()*.7,.15+Math.random()*.7)}});
+again.addEventListener("click",()=>{splats=[];idx=(idx+1)%arts.length;art.src=arts[idx][0];art.alt=arts[idx][1];again.hidden=true;paintCover();measure()});
+new ResizeObserver(()=>paintCover()).observe(cv);
+document.fonts&&document.fonts.ready.then(paintCover);
+}</script>
+</body></html>
