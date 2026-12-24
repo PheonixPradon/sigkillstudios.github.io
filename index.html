@@ -32,18 +32,19 @@ h1{font:700 clamp(3rem,6.2vw,5.8rem)/.95 Gaegu;margin:0;letter-spacing:-.02em}
 .hl{background:linear-gradient(transparent 55%,#ffd27a 55% 88%,transparent 88%)}
 .hero p{font-size:1.2rem;max-width:32ch}
 .note{font:700 1.5rem Gaegu;color:#d9480f;transform:rotate(-4deg);display:inline-block;margin-top:14px}
-.board{position:relative;height:720px}
+.board{position:relative;aspect-ratio:1/.72}
 .pol{position:absolute;display:block;background:#fff;padding:10px 10px 44px;border:0;cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s;text-align:left;font:inherit;color:inherit}
 .pol:hover{box-shadow:0 18px 30px -12px rgba(0,0,0,.45)}
-.pol img{display:block;width:100%;aspect-ratio:900/657;object-fit:cover}
+.pol img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .pol span{position:absolute;left:12px;bottom:8px;font:700 1.4rem Gaegu}
-.pol::before,.card .front::before{content:"";position:absolute;top:-12px;left:38%;width:80px;height:24px;background:rgba(255,210,122,.7);transform:rotate(-4deg);z-index:1}
-.p1{left:-6%;top:0;width:58%;--r:-5deg}.p2{right:-6%;top:8%;width:58%;--r:4deg;z-index:2}.p3{left:4%;top:50%;width:58%;--r:-2deg}
+.pol::before{content:"";position:absolute;top:-12px;left:38%;width:80px;height:24px;background:rgba(255,210,122,.7);transform:rotate(-4deg);z-index:1}
+.p1{left:-6%;top:0;width:58%;--r:-5deg}.p2{right:-6%;top:8%;width:58%;--r:4deg;z-index:2}.p3{left:12%;top:46%;width:58%;--r:-2deg;z-index:3}
+.p2 span{left:auto;right:12px}
 .pol{transform:rotate(var(--r))}.pol:hover{transform:rotate(var(--r)) translateY(-6px)}
 .pol.lifted{visibility:hidden}
 .brush{position:absolute;right:14%;bottom:4%;width:110px;transform:rotate(12deg);pointer-events:none}
 .hint{position:absolute;right:2%;bottom:-6px;font:700 1.3rem Gaegu;color:#5a4ad1;transform:rotate(-3deg)}
-svg.arrow{position:absolute;left:-90px;top:46%;width:90px;color:#2c2a3a}
+svg.arrow{position:absolute;left:calc(-6% - 84px);top:30%;width:90px;color:#2c2a3a}
 .list{padding:30px 5vw 40px 110px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
 .list h2{font:700 2.1rem Gaegu;margin:0}.d{font:700 1.25rem Gaegu;color:#d9480f}
 .list p{margin:4px 0 10px}
@@ -67,17 +68,17 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 @keyframes fly{from{left:1%;top:99%;transform:rotate(var(--a)) scale(.6)}to{left:var(--tx);top:var(--ty);transform:rotate(var(--a))}}
 .sling{position:absolute;width:clamp(100px,12vw,170px);left:clamp(-80px,-5vw,-40px);bottom:-36px;transform:rotate(-38deg);pointer-events:none;z-index:5;filter:drop-shadow(0 8px 8px rgba(0,0,0,.25))}
 .again{font:700 1.3rem Gaegu;color:#d9480f;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;min-height:44px}
+@media(max-width:1200px){svg.arrow{display:none}}
 @media(max-width:800px){.try{grid-template-columns:1fr;padding-left:84px}}
 
 /* flip card */
 .veil{position:fixed;inset:0;background:rgba(44,42,58,.45);backdrop-filter:blur(2px);opacity:0;transition:opacity .35s;z-index:20}
 .veil.on{opacity:1}
 .stage{position:fixed;inset:0;display:grid;place-items:center;z-index:21;perspective:1800px;pointer-events:none}
-.card{position:relative;width:min(1040px,94vw);height:min(660px,92vh);transform-style:preserve-3d;pointer-events:auto}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fffdf8;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
-.front{padding:16px 16px 70px;background:#fff}.front img{width:100%;height:100%;object-fit:contain;background:#fff}
-.front span{position:absolute;left:20px;bottom:16px;font:700 2rem Gaegu}
-.back{transform:rotateY(180deg);padding:clamp(18px,3vw,34px);overflow:auto;display:flex;flex-direction:column;background:#fffdf8 repeating-linear-gradient(0deg,transparent 0 31px,#eef2f8 31px 32px)}
+.card{position:relative;width:min(1040px,94vw);height:min(660px,92vh);pointer-events:auto}
+.face{position:absolute;inset:0;background:#fffdf8;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.flyer{pointer-events:none;transition:none}
+.back{padding:clamp(18px,3vw,34px);overflow:auto;display:flex;flex-direction:column;background:#fffdf8 repeating-linear-gradient(0deg,transparent 0 31px,#eef2f8 31px 32px)}
 .back h3{font:700 clamp(2rem,4vw,2.8rem)/1 Gaegu;margin:0}
 .back .d{display:block;margin:4px 0 8px}
 .back p{margin:0;max-width:60ch}
@@ -100,7 +101,7 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
  nav{padding-left:84px;font-size:1.6rem}
  .hero,.list{grid-template-columns:1fr;padding-left:84px}footer{padding-left:84px}svg.arrow{display:none}
  nav{flex-wrap:nowrap;align-items:center;gap:14px;padding-right:16px}.brand{font-size:1.6rem;white-space:nowrap}nav .links a{font-size:1.4rem}.p1{left:0}.p2{right:0}.meter{font-size:1.15rem;white-space:nowrap}.meter i{width:100px}
- .board{height:clamp(300px,82vw,520px)}.pol{padding:7px 7px 32px}.pol span{font-size:1.05rem;left:8px;bottom:5px;white-space:nowrap}.brush{width:70px;right:4%;bottom:6%}.hint{bottom:-14px}
+ .board{aspect-ratio:1/1.42}.p1,.p2,.p3{width:80%}.p2{top:29%}.p3{left:3%;top:59%}.pol{padding:7px 7px 32px}.pol span{font-size:1.05rem;left:8px;bottom:5px;white-space:nowrap}.brush{width:70px;right:4%;bottom:6%}.hint{bottom:-14px}
  .media{grid-template-columns:1fr}.sw{position:static}.shots{position:static;grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}.shots img{width:100%;height:auto}
 }
 </style></head><body>
@@ -110,9 +111,9 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 <span class="note">psst, the brush is called Paint Shots ↘</span></div>
 <div class="board" id="board">
 <svg class="arrow" viewBox="0 0 90 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 30 C30 4 55 4 80 22"/><path d="M70 12 L82 23 L68 28"/></svg>
-<button class="pol p1" data-g="kk" aria-label="Kudaketa Kakera: show details"><img src="img/jpkk-cover.webp" alt=""><span>out now :)</span></button>
-<button class="pol p2" data-g="pt" aria-label="Jigsaw Puzzle Pintu: show details"><img src="img/pt-cover.webp" alt="" style="object-position:100% 50%"><span>Pintu, Jan '27!</span></button>
-<button class="pol p3" data-g="ps" aria-label="Paint Shots: show details"><img src="img/ps-key-art.webp" alt="" style="object-position:20% 50%"><span>Paint Shots, Jan '27!</span></button>
+<button class="pol p1" data-g="kk" aria-label="Kudaketa Kakera: show details"><img src="img/kk-menu.webp" alt=""><span>out now :)</span></button>
+<button class="pol p2" data-g="pt" aria-label="Jigsaw Puzzle Pintu: show details"><img src="img/pt-cover.webp" alt=""><span>Pintu, Jan '27!</span></button>
+<button class="pol p3" data-g="ps" aria-label="Paint Shots: show details"><img src="img/ps-menu.webp" alt=""><span>Paint Shots, Jan '27!</span></button>
 <img class="brush" src="img/ps-brush.webp" alt="">
 <span class="hint">tap a photo to flip it</span>
 </div></section>
@@ -130,33 +131,32 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 <img id="art" src="img/ps-painting-53.webp" alt="Painting of a cottage by an autumn lake"><canvas id="cover" aria-hidden="true"></canvas><canvas id="fx" class="fx" aria-hidden="true"></canvas></div>
 <img class="sling" src="img/ps-brush-sling.webp" alt=""></div></section>
 <footer id="hi"><h2>say hi</h2><p>Questions, ideas or fan art: write to <a href="mailto:sigkillstudios@gmail.com">sigkillstudios@gmail.com</a>. We also post on <a href="https://www.youtube.com/@SigkillStudios" target="_blank" rel="noopener">YouTube</a>.</p>
-<p>Privacy policies: <a href="jpkk-privacy-policy.html">Kudaketa Kakera</a> and <a href="pintu-privacy-policy.html">Jigsaw Puzzle Pintu</a>.</p></footer>
+<p>Privacy policies: <a href="jpkk-privacy-policy.html">Kudaketa Kakera</a>, <a href="pintu-privacy-policy.html">Jigsaw Puzzle Pintu</a> and <a href="paintshots-privacy-policy.html">Paint Shots</a>.</p></footer>
 
 <div class="veil" id="veil" hidden></div>
 <div class="stage" id="stage" hidden>
 <div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="ct">
-<div class="face front" id="front"><img id="fimg" alt=""><span id="fcap"></span></div>
 <div class="face back"><button class="close" id="close" aria-label="Close">×</button><div id="body"></div></div>
 </div></div>
 
 <script>{
 const games={
- kk:{name:"Kudaketa Kakera",status:"out now on Google Play",front:"img/jpkk-cover.webp",cap:"out now :)",
+ kk:{name:"Kudaketa Kakera",status:"out now on Google Play",
   desc:"Our first game. Relax with calm jigsaw puzzles inspired by Japanese art, nature and culture: misty rivers, shrines by the sea and old temples.",
   shots:[["img/jp-boats.webp","Boats on a misty river"],["img/jp-green.webp","A shrine gate standing in the sea"],["img/jp-temple.webp","An old temple at sunset"]],
   video:"FxiL_iJYZpc",link:["Get it on Google Play","https://play.google.com/store/apps/details?id=com.sigkillstudios.jigsawpuzzle"],policy:"jpkk-privacy-policy.html"},
- pt:{name:"Jigsaw Puzzle Pintu",status:"out Jan 2027",front:"img/pt-cover.webp",cap:"Pintu, Jan '27!",
+ pt:{name:"Jigsaw Puzzle Pintu",status:"out Jan 2027",
   desc:"A red sail catches the morning light. A panda peeks through bamboo. Each picture starts as 32 shuffled tiles: swap them to reveal 100 scenes inspired by China, against the clock or at your own pace in Zen Mode.",
   shots:[["img/pt-red-sail.webp","A red-sailed boat on a misty river"],["img/pt-panda.webp","A panda peeking through bamboo"],["img/pt-lion-dance.webp","A lion dance costume and drum"]],
   policy:"pintu-privacy-policy.html"},
- ps:{name:"Paint Shots",status:"out Jan 2027",front:"img/ps-key-art.webp",cap:"Paint Shots, Jan '27!",
+ ps:{name:"Paint Shots",status:"out Jan 2027",
   desc:"You're a very small, very brave paintbrush. Pull back the slingshot, fling yourself across a blank canvas and splash through targets to uncover the painting hiding underneath.",
-  shots:[["img/ps-painting-30.webp","Old bicycle under climbing vines","50% 85%"],["img/ps-teddy.webp","A teddy bear in warm sunlight","72% 55%"],["img/ps-painting-53.webp","Cottage by an autumn lake"]]}
+  shots:[["img/ps-painting-30.webp","Old bicycle under climbing vines","50% 85%"],["img/ps-teddy.webp","A teddy bear in warm sunlight","72% 55%"],["img/ps-painting-53.webp","Cottage by an autumn lake"]],policy:"paintshots-privacy-policy.html"}
 };
 const $=id=>document.getElementById(id);
 const veil=$("veil"),stage=$("stage"),card=$("card"),body=$("body");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let open=null,opener=null,source=null;
+let open=null,opener=null,source=null,flyer=null,closing=false;
 function el(tag,props,kids){const e=document.createElement(tag);Object.assign(e,props||{});(kids||[]).forEach(k=>e.append(k));return e}
 function fill(g){
  body.replaceChildren();
@@ -174,32 +174,45 @@ function fill(g){
  if(g.policy)r.append(el("a",{className:"yt",href:g.policy,textContent:"Privacy policy"}));
  if(r.children.length)body.append(r);
 }
+// The photo is a copy of the tile at the tile's own size: it only moves and turns, never scales.
+// Edge-on it hands over to the big card, which grows while it turns open.
+function lift(){
+ const t=source.getBoundingClientRect(),w=source.offsetWidth,h=source.offsetHeight,W=stage.clientWidth,H=stage.clientHeight;
+ flyer=source.cloneNode(true);flyer.removeAttribute("data-g");flyer.setAttribute("aria-hidden","true");flyer.tabIndex=-1;flyer.classList.remove("lifted");flyer.classList.add("flyer");
+ Object.assign(flyer.style,{left:(W-w)/2+"px",top:(H-h)/2+"px",right:"auto",width:w+"px",height:h+"px"});
+ stage.append(flyer);source.classList.add("lifted");
+ return{away:(t.left+t.width/2-W/2)+"px "+(t.top+t.height/2-H/2)+"px",tilt:"rotateY(0deg) rotate("+(getComputedStyle(source).getPropertyValue("--r").trim()||"0deg")+")",small:"scale("+w/card.offsetWidth+","+h/card.offsetHeight+")"};
+}
+const EDGE="rotateY(-90deg) rotate(0deg)";
+function finish(){
+ veil.hidden=true;stage.hidden=true;[card,flyer].forEach(e=>e&&e.getAnimations().forEach(a=>a.cancel()));if(flyer)flyer.remove();flyer=null;
+ card.style.visibility="";source&&source.classList.remove("lifted");body.replaceChildren();document.body.style.overflow=document.body.style.paddingRight="";open=null;closing=false;opener&&opener.focus();
+}
 function show(key,btn){
- const g=games[key];if(!g)return;open=key;opener=btn;
- source=document.querySelector('.pol[data-g="'+key+'"]');
- $("fimg").src=g.front;$("fcap").textContent=g.cap;fill(g);
- veil.hidden=false;stage.hidden=false;document.body.style.overflow="hidden";
+ const g=games[key];if(!g||open)return;open=key;opener=btn;
+ source=document.querySelector('.pol[data-g="'+key+'"]');fill(g);
+ veil.hidden=false;stage.hidden=false;document.body.style.paddingRight=innerWidth-document.documentElement.clientWidth+"px";document.body.style.overflow="hidden";
  requestAnimationFrame(()=>veil.classList.add("on"));
- const end="rotateY(180deg)";
- if(reduce){card.style.transform=end;$("close").focus();return}
- const from=source.getBoundingClientRect(),to=card.getBoundingClientRect();
- const dx=from.left+from.width/2-(to.left+to.width/2),dy=from.top+from.height/2-(to.top+to.height/2);
- const sx=from.width/to.width,sy=from.height/to.height;
- source.classList.add("lifted");
- card.animate([
-  {transform:`translate(${dx}px,${dy}px) scale(${sx},${sy}) rotate(${getComputedStyle(source).getPropertyValue("--r")||"0deg"})`},
-  {transform:"translate(0,0) scale(1.04) rotateY(0deg)",offset:.45},
-  {transform:end}],{duration:900,easing:"cubic-bezier(.3,.1,.2,1)",fill:"forwards"}).onfinish=()=>{card.style.transform=end;$("close").focus()};
+ if(reduce){$("close").focus();return}
+ card.style.visibility="hidden";
+ const p=lift(),ms=460;
+ flyer.animate([{translate:p.away},{translate:"0px 0px"}],{duration:ms,easing:"cubic-bezier(.3,.1,.3,1)",fill:"forwards"});
+ flyer.animate([{transform:p.tilt},{transform:EDGE}],{duration:ms,easing:"cubic-bezier(.5,0,.9,.6)",fill:"forwards"}).onfinish=()=>{
+  flyer.remove();flyer=null;card.style.visibility="";
+  card.animate([{transform:"rotateY(90deg) "+p.small},{transform:"rotateY(0deg) scale(1,1)"}],{duration:ms,easing:"cubic-bezier(.1,.5,.3,1)"}).onfinish=()=>$("close").focus();
+ };
 }
 function hide(){
- if(!open)return;
- const done=()=>{veil.hidden=true;stage.hidden=true;card.getAnimations().forEach(a=>a.cancel());card.style.transform="";source&&source.classList.remove("lifted");body.replaceChildren();document.body.style.overflow="";opener&&opener.focus();open=null};
+ if(!open||closing)return;
  veil.classList.remove("on");
- if(reduce||!source){done();return}
- const from=source.getBoundingClientRect(),to=card.getBoundingClientRect();
- const dx=from.left+from.width/2-(to.left+to.width/2),dy=from.top+from.height/2-(to.top+to.height/2);
- card.getAnimations().forEach(a=>a.cancel());
- card.animate([{transform:"rotateY(180deg)"},{transform:"rotateY(0deg) scale(1.02)",offset:.5},{transform:`translate(${dx}px,${dy}px) scale(${from.width/to.width},${from.height/to.height})`}],{duration:700,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"}).onfinish=done;
+ if(reduce||flyer){finish();return}
+ closing=true;card.getAnimations().forEach(a=>a.cancel());
+ const p=lift(),ms=360;flyer.style.visibility="hidden";
+ card.animate([{transform:"rotateY(0deg) scale(1,1)"},{transform:"rotateY(90deg) "+p.small}],{duration:ms,easing:"cubic-bezier(.5,0,.9,.6)",fill:"forwards"}).onfinish=()=>{
+  card.style.visibility="hidden";flyer.style.visibility="";
+  flyer.animate([{translate:"0px 0px"},{translate:p.away}],{duration:ms,easing:"cubic-bezier(.4,0,.3,1)",fill:"forwards"});
+  flyer.animate([{transform:EDGE},{transform:p.tilt}],{duration:ms,easing:"cubic-bezier(.1,.5,.3,1)",fill:"forwards"}).onfinish=finish;
+ };
 }
 document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.g,b)));
 $("close").addEventListener("click",hide);veil.addEventListener("click",hide);
