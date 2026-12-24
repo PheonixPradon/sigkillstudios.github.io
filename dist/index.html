@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sigkill Studios</title>
-<meta name="description" content="Sigkill Studios is a small indie studio making cozy games: Kudaketa Kakera (out now on Google Play), Paint Shots (January 2027) and Low Tide (in development).">
+<meta name="description" content="Sigkill Studios is a small indie studio making cozy games: Kudaketa Kakera (out now on Google Play), Jigsaw Puzzle Pintu (Jan 2027) and Paint Shots (Jan 2027).">
 <meta name="author" content="Sigkill Studios">
 <link rel="canonical" href="https://sigkillstudios.com/">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
@@ -10,9 +10,9 @@
 <meta property="og:description" content="Little games, big hearts. Cozy indie games from Sigkill Studios.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sigkillstudios.com/">
-<meta property="og:image" content="https://sigkillstudios.com/og-image.jpg">
+<meta property="og:image" content="https://sigkillstudios.com/og-image.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sigkillstudios.com/og-image.jpg">
+<meta name="twitter:image" content="https://sigkillstudios.com/og-image.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Karla:wght@400;600&display=swap">
 <style>
@@ -111,16 +111,16 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 <div class="board" id="board">
 <svg class="arrow" viewBox="0 0 90 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 30 C30 4 55 4 80 22"/><path d="M70 12 L82 23 L68 28"/></svg>
 <button class="pol p1" data-g="kk" aria-label="Kudaketa Kakera: show details"><img src="img/jpkk-cover.webp" alt=""><span>out now :)</span></button>
-<button class="pol p2" data-g="ps" aria-label="Paint Shots: show details"><img src="img/ps-key-art.webp" alt="" style="object-position:20% 50%"><span>Paint Shots, Jan '27!</span></button>
-<button class="pol p3" data-g="lt" aria-label="Low Tide: show details"><img src="img/lt-shore.webp" alt=""><span>Low Tide (wip)</span></button>
+<button class="pol p2" data-g="pt" aria-label="Jigsaw Puzzle Pintu: show details"><img src="img/pt-cover.webp" alt="" style="object-position:100% 50%"><span>Pintu, Jan '27!</span></button>
+<button class="pol p3" data-g="ps" aria-label="Paint Shots: show details"><img src="img/ps-key-art.webp" alt="" style="object-position:20% 50%"><span>Paint Shots, Jan '27!</span></button>
 <img class="brush" src="img/ps-brush.webp" alt="">
 <span class="hint">tap a photo to flip it</span>
 </div></section>
 
 <section class="list" id="games">
 <div><h2>Kudaketa Kakera</h2><span class="d">on Google Play</span><p>Calm jigsaw puzzles inspired by Japanese art.</p><button class="more" data-g="kk">take a look</button></div>
-<div><h2>Paint Shots</h2><span class="d">January 2027</span><p>Slingshot a tiny paintbrush across a blank canvas to uncover hidden paintings.</p><button class="more" data-g="ps">take a look</button></div>
-<div><h2>Low Tide</h2><span class="d">in development</span><p>Survive on a cold island with a crab buddy, and watch the colours come back.</p><button class="more" data-g="lt">take a look</button></div>
+<div><h2>Jigsaw Puzzle Pintu</h2><span class="d">Jan 2027</span><p>Swap tiles to reveal 100 scenes inspired by China.</p><button class="more" data-g="pt">take a look</button></div>
+<div><h2>Paint Shots</h2><span class="d">Jan 2027</span><p>Slingshot a tiny paintbrush across a blank canvas to uncover hidden paintings.</p><button class="more" data-g="ps">take a look</button></div>
 </section>
 <section class="try" id="try"><div><h2>try it: throw some paint</h2>
 <p>This page is blank. Tap it to fling paint and uncover the painting underneath, just like in Paint Shots.</p>
@@ -129,7 +129,8 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 <div class="sheet"><div class="cv" id="cv" role="button" tabindex="0" aria-label="Throw paint at the blank page">
 <img id="art" src="img/ps-painting-53.webp" alt="Painting of a cottage by an autumn lake"><canvas id="cover" aria-hidden="true"></canvas><canvas id="fx" class="fx" aria-hidden="true"></canvas></div>
 <img class="sling" src="img/ps-brush-sling.webp" alt=""></div></section>
-<footer id="hi"><h2>say hi</h2><p>Questions, ideas or fan art: write to <a href="mailto:sigkillstudios@gmail.com">sigkillstudios@gmail.com</a>. We also post on <a href="https://www.youtube.com/@SigkillStudios" target="_blank" rel="noopener">YouTube</a>.</p></footer>
+<footer id="hi"><h2>say hi</h2><p>Questions, ideas or fan art: write to <a href="mailto:sigkillstudios@gmail.com">sigkillstudios@gmail.com</a>. We also post on <a href="https://www.youtube.com/@SigkillStudios" target="_blank" rel="noopener">YouTube</a>.</p>
+<p>Privacy policies: <a href="jpkk-privacy-policy.html">Kudaketa Kakera</a> and <a href="pintu-privacy-policy.html">Jigsaw Puzzle Pintu</a>.</p></footer>
 
 <div class="veil" id="veil" hidden></div>
 <div class="stage" id="stage" hidden>
@@ -143,13 +144,14 @@ const games={
  kk:{name:"Kudaketa Kakera",status:"out now on Google Play",front:"img/jpkk-cover.webp",cap:"out now :)",
   desc:"Our first game. Relax with calm jigsaw puzzles inspired by Japanese art, nature and culture: misty rivers, shrines by the sea and old temples.",
   shots:[["img/jp-boats.webp","Boats on a misty river"],["img/jp-green.webp","A shrine gate standing in the sea"],["img/jp-temple.webp","An old temple at sunset"]],
-  video:"FxiL_iJYZpc",link:["Get it on Google Play","https://play.google.com/store/apps/details?id=com.sigkillstudios.jigsawpuzzle"]},
- ps:{name:"Paint Shots",status:"out January 2027",front:"img/ps-key-art.webp",cap:"Paint Shots, Jan '27!",
+  video:"FxiL_iJYZpc",link:["Get it on Google Play","https://play.google.com/store/apps/details?id=com.sigkillstudios.jigsawpuzzle"],policy:"jpkk-privacy-policy.html"},
+ pt:{name:"Jigsaw Puzzle Pintu",status:"out Jan 2027",front:"img/pt-cover.webp",cap:"Pintu, Jan '27!",
+  desc:"A red sail catches the morning light. A panda peeks through bamboo. Each picture starts as 32 shuffled tiles: swap them to reveal 100 scenes inspired by China, against the clock or at your own pace in Zen Mode.",
+  shots:[["img/pt-red-sail.webp","A red-sailed boat on a misty river"],["img/pt-panda.webp","A panda peeking through bamboo"],["img/pt-lion-dance.webp","A lion dance costume and drum"]],
+  policy:"pintu-privacy-policy.html"},
+ ps:{name:"Paint Shots",status:"out Jan 2027",front:"img/ps-key-art.webp",cap:"Paint Shots, Jan '27!",
   desc:"You're a very small, very brave paintbrush. Pull back the slingshot, fling yourself across a blank canvas and splash through targets to uncover the painting hiding underneath.",
-  shots:[["img/ps-painting-30.webp","Old bicycle under climbing vines","50% 85%"],["img/ps-teddy.webp","A teddy bear in warm sunlight","72% 55%"],["img/ps-painting-53.webp","Cottage by an autumn lake"]]},
- lt:{name:"Low Tide",status:"in development",front:"img/lt-shore.webp",cap:"Low Tide (wip)",
-  desc:"A night flight goes down in a storm and you wash up on a cold volcanic island. Scavenge the wreck, fish below the waterline and befriend a shore crab. The better you live, the warmer the island's colours become.",
-  shots:[["img/lt-swim.webp","Swimming out of the sunken plane"],["img/lt-island.webp","The island from above"],["img/lt-cave.webp","Sheltering in a cave from the rain","40% 60%"]]}
+  shots:[["img/ps-painting-30.webp","Old bicycle under climbing vines","50% 85%"],["img/ps-teddy.webp","A teddy bear in warm sunlight","72% 55%"],["img/ps-painting-53.webp","Cottage by an autumn lake"]]}
 };
 const $=id=>document.getElementById(id);
 const veil=$("veil"),stage=$("stage"),card=$("card"),body=$("body");
@@ -169,6 +171,7 @@ function fill(g){
  body.append(el("div",{className:"media"},[v,el("div",{className:"sw"},[s])]));
  const r=el("div",{className:"row"});
  if(g.link)r.append(el("a",{className:"btn",href:g.link[1],target:"_blank",rel:"noopener",textContent:g.link[0]}));
+ if(g.policy)r.append(el("a",{className:"yt",href:g.policy,textContent:"Privacy policy"}));
  if(r.children.length)body.append(r);
 }
 function show(key,btn){
