@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JF8VaAp4uWJ09cNVoG4R01hv1TVgyk18f3Kgb/AN+50=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-H4+vAdlljfzIzCawNz7O2itiyyCxbLb2/Wn4kyCRSCI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Sigkill Studios</title>
 <meta name="description" content="Sigkill Studios is a small indie studio making cozy games: Kudaketa Kakera (out now on Google Play), Jigsaw Puzzle Pintu (Jan 2027) and Paint Shots (Jan 2027).">
 <meta name="author" content="Sigkill Studios">
@@ -44,11 +44,7 @@ h1{font:700 clamp(3rem,6.2vw,5.8rem)/.95 Gaegu;margin:0;letter-spacing:-.02em}
 .pol.lifted{visibility:hidden}
 /* one of each brush from Paint Shots, as decoration */
 .pal{pointer-events:none;height:auto}
-.nico{display:block;width:clamp(90px,8vw,120px);margin-top:26px}
-.echo{position:absolute;right:0;bottom:8%;width:clamp(150px,15vw,250px);transform:rotate(-7deg)}
-.list,footer{position:relative}
-.topsy{position:absolute;width:clamp(170px,15vw,220px);right:7vw;bottom:-20px;transform:scaleX(-1) rotate(14deg)}
-.bruno{position:absolute;width:clamp(100px,10vw,140px);right:9vw;bottom:44px;transform:rotate(5deg)}
+.nico{display:block;width:clamp(62px,4.6vw,84px);margin:30px 0 0 clamp(190px,24vw,460px)}
 .hint{position:absolute;right:2%;bottom:-6px;font:700 1.3rem Gaegu;color:#5a4ad1;transform:rotate(-3deg)}
 .list{padding:30px 5vw 40px 110px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
 .list h2{font:700 2.1rem Gaegu;margin:0}.d{font:700 1.25rem Gaegu;color:#d9480f}
@@ -87,9 +83,13 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
  .hud .bar,.hud .sh{flex:1 0 100%}}
 .sheet.full{position:fixed;inset:0;margin:0;z-index:30;display:grid;grid-template-columns:min(100vw,calc((100dvh - 52px)*16/9));place-content:center;background:#fffdf8;padding:0}
 .sheet.full::before,.sheet.full::after{display:none}.sheet.full .hud{padding-left:12px;padding-right:12px}
-@container (min-width:640px){.under{padding-left:50px}.sheet.full .under{padding-left:4px}.sheet.full .hud{top:8px;right:8px}}
-.fizz{position:absolute;width:clamp(90px,9vw,125px);left:clamp(-80px,-5.2vw,-48px);bottom:-58px;transform:rotate(-8deg);z-index:5}
-.full .fizz{display:none}
+@container (min-width:640px){.under{padding-left:50px;padding-right:64px}.sheet.full .under{padding-left:4px;padding-right:4px}.sheet.full .hud{top:8px;right:8px}}
+/* a brush on each corner of the frame, clear of the paint counter and the buttons */
+.sheet .pal{position:absolute;z-index:5}.sheet.full .pal{display:none}
+.echo{width:clamp(150px,13vw,200px);left:clamp(-80px,-5.2vw,-48px);top:-46px;transform:rotate(-7deg)}
+.topsy{width:clamp(140px,12vw,185px);right:clamp(-64px,-4vw,-36px);top:-62px;transform:rotate(-14deg)}
+.fizz{width:clamp(90px,9vw,125px);left:clamp(-80px,-5.2vw,-48px);bottom:-58px;transform:rotate(-8deg)}
+.bruno{width:clamp(84px,8vw,115px);right:clamp(-64px,-4vw,-36px);bottom:-66px;transform:rotate(5deg)}
 @media(max-width:1000px){.try{grid-template-columns:1fr;padding-left:84px}.try .say{min-height:2.6em}}
 @media(max-width:700px){.try .say{min-height:3.8em}.under{gap:0 10px}.under button,.under .lv{font-size:1.05rem}.under .lv button{min-width:30px}.sheet::before,.sheet::after{display:none}.try{padding-right:14px}.sheet{margin-left:-70px;padding:8px}}
 @media(prefers-reduced-motion:reduce){.pop .medals img{animation:none}}
@@ -120,13 +120,13 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 .row{flex:none;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:14px}
 .btn{font:700 1.25rem Gaegu;background:#2c2a3a;color:#fdfbf6;border:0;border-radius:999px;padding:8px 18px;text-decoration:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 .close{position:absolute;top:10px;right:12px;font:700 1.6rem Gaegu;background:#ffd27a;border:0;border-radius:999px;width:44px;height:44px;cursor:pointer}
-@media(max-width:1250px){.fizz{left:auto;right:16px;bottom:-62px}}@media(max-width:1100px){.hint{bottom:-34px}.echo{width:150px;right:20px;bottom:-100px}footer{padding-bottom:150px}.bruno{width:100px;right:24px;bottom:24px}}
+@media(max-width:1250px){.fizz{left:-20px;bottom:-62px}.echo{left:-20px}.bruno{bottom:-82px}}@media(max-width:1100px){.hint{bottom:-34px}}@media(max-width:1000px){.sheet{margin-top:64px}}
 @media(max-width:800px){
  nav{padding-left:84px;font-size:1.6rem}
  .hero,.list{grid-template-columns:1fr;padding-left:84px}footer{padding-left:84px}
  nav{flex-wrap:nowrap;align-items:center;gap:14px;padding-right:16px}.brand{font-size:1.6rem;white-space:nowrap}nav .links a{font-size:1.4rem}.p1{left:0}.p2{right:0}.meter{font-size:1.15rem;white-space:nowrap}.meter i{width:100px}
  .board{aspect-ratio:1/1.42}.p1,.p2,.p3{width:80%}.p2{top:29%}.p3{left:3%;top:59%}.pol{padding:7px 7px 32px}.pol span{font-size:1.05rem;left:8px;bottom:5px;white-space:nowrap}.hint{bottom:-14px}
- .nico{width:80px;margin-top:20px}.echo{width:130px;right:20px;bottom:-72px}.topsy{width:150px;right:20px;bottom:4px}.fizz{width:84px;left:auto;right:10px;bottom:-84px}.try{padding-bottom:90px}
+ .nico{width:60px;margin:16px 0 0 50%}.echo{width:120px;left:-6px;top:-34px}.topsy{width:112px;right:-8px;top:-42px}.fizz{width:84px;left:0;bottom:-68px}.bruno{width:76px;right:0;bottom:-88px}.try{padding-bottom:110px}
  .media{grid-template-columns:1fr}.sw{position:static}.shots{position:static;grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}.shots img{width:100%;height:auto}
 }
 </style></head><body>
@@ -138,11 +138,10 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 <button class="pol p1" data-g="kk" aria-label="Kudaketa Kakera: show details"><img src="img/kk-menu.webp" alt=""><span>out now :)</span></button>
 <button class="pol p2" data-g="pt" aria-label="Jigsaw Puzzle Pintu: show details"><img src="img/pt-cover.webp" alt=""><span>Pintu, Jan '27!</span></button>
 <button class="pol p3" data-g="ps" aria-label="Paint Shots: show details"><img src="img/ps-menu.webp" alt=""><span>Paint Shots, Jan '27!</span></button>
-<img class="pal echo" src="img/ps-char-echo.webp" alt="">
 <span class="hint">tap a photo to flip it</span>
 </div></section>
 
-<section class="list" id="games"><img class="pal topsy" src="img/ps-char-topsy.webp" alt="">
+<section class="list" id="games">
 <div><h2>Kudaketa Kakera</h2><span class="d">on Google Play</span><p>Calm jigsaw puzzles inspired by Japanese art.</p><button class="more" data-g="kk">take a look</button></div>
 <div><h2>Jigsaw Puzzle Pintu</h2><span class="d">Jan 2027</span><p>Swap tiles to reveal 100 scenes inspired by China.</p><button class="more" data-g="pt">take a look</button></div>
 <div><h2>Paint Shots</h2><span class="d">Jan 2027</span><p>Slingshot a tiny paintbrush across a blank canvas to uncover hidden paintings.</p><button class="more" data-g="ps">take a look</button></div>
@@ -157,8 +156,8 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 <div id="grab" hidden></div>
 <div class="pop" id="pop" hidden><div><h3></h3><div class="medals"></div><p></p><div class="do"><button class="btn" id="undo">last shot</button><button class="btn" id="retry">play again</button><button class="btn" id="next">next level</button></div></div></div></div>
 <div class="under"><span class="lv">level <button data-level="0">1</button><button data-level="1">2</button><button data-level="2">3</button></span><button id="last" disabled>last shot</button><button id="sound">sound: on</button><button id="full">full screen</button><button class="slow" id="slow" style="visibility:hidden">Cancel slow motion</button></div>
-<img class="pal fizz" src="img/ps-char-fizz.webp" alt=""></div></section>
-<footer id="hi"><img class="pal bruno" src="img/ps-char-bruno.webp" alt=""><h2>say hi</h2><p>Questions, ideas or fan art: write to <a href="mailto:sigkillstudios@gmail.com">sigkillstudios@gmail.com</a>. We also post on <a href="https://www.youtube.com/@SigkillStudios" target="_blank" rel="noopener">YouTube</a>.</p></footer>
+<img class="pal fizz" src="img/ps-char-fizz.webp" alt=""><img class="pal echo" src="img/ps-char-echo.webp" alt=""><img class="pal topsy" src="img/ps-char-topsy.webp" alt=""><img class="pal bruno" src="img/ps-char-bruno.webp" alt=""></div></section>
+<footer id="hi"><h2>say hi</h2><p>Questions, ideas or fan art: write to <a href="mailto:sigkillstudios@gmail.com">sigkillstudios@gmail.com</a>. We also post on <a href="https://www.youtube.com/@SigkillStudios" target="_blank" rel="noopener">YouTube</a>.</p></footer>
 
 <div class="veil" id="veil" hidden></div>
 <div class="stage" id="stage" hidden>
@@ -182,7 +181,6 @@ const games={
 };
 const $=id=>document.getElementById(id);
 const veil=$("veil"),stage=$("stage"),card=$("card"),body=$("body");
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let open=null,opener=null,source=null,flyer=null,closing=false;
 function el(tag,props,kids){const e=document.createElement(tag);Object.assign(e,props||{});(kids||[]).forEach(k=>e.append(k));return e}
 function fill(g){
@@ -220,8 +218,7 @@ function show(key,btn){
  source=document.querySelector('.pol[data-g="'+key+'"]');fill(g);
  veil.hidden=false;stage.hidden=false;document.body.style.paddingRight=innerWidth-document.documentElement.clientWidth+"px";document.body.style.overflow="hidden";
  requestAnimationFrame(()=>veil.classList.add("on"));
- if(reduce){$("close").focus();return}
- card.style.visibility="hidden";
+  card.style.visibility="hidden";
  const p=lift(),ms=460;
  flyer.animate([{translate:p.away},{translate:"0px 0px"}],{duration:ms,easing:"cubic-bezier(.3,.1,.3,1)",fill:"forwards"});
  flyer.animate([{transform:p.tilt},{transform:EDGE}],{duration:ms,easing:"cubic-bezier(.5,0,.9,.6)",fill:"forwards"}).onfinish=()=>{
@@ -232,7 +229,7 @@ function show(key,btn){
 function hide(){
  if(!open||closing)return;
  veil.classList.remove("on");
- if(reduce||flyer){finish();return}
+ if(flyer){finish();return}
  closing=true;card.getAnimations().forEach(a=>a.cancel());
  const p=lift(),ms=360;flyer.style.visibility="hidden";
  card.animate([{transform:"rotateY(0deg) scale(1,1)"},{transform:"rotateY(90deg) "+p.small}],{duration:ms,easing:"cubic-bezier(.5,0,.9,.6)",fill:"forwards"}).onfinish=()=>{
