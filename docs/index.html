@@ -92,8 +92,9 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 .veil{position:fixed;inset:0;background:rgba(44,42,58,.45);backdrop-filter:blur(2px);opacity:0;transition:opacity .35s;z-index:20}
 .veil.on{opacity:1}
 .stage{position:fixed;inset:0;display:grid;place-items:center;z-index:21;perspective:1800px;pointer-events:none}
-.card{position:relative;width:min(1040px,94vw);height:min(660px,92vh);pointer-events:auto}
-.face{position:absolute;inset:0;background:#fffdf8;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+/* as tall as its content; in a low window it gets narrower, so the video shrinks and nothing has to scroll */
+.card{position:relative;width:min(1040px,94vw,max(560px,calc((95vh - 290px)*2.35)));pointer-events:auto}
+.face{max-height:95vh;background:#fffdf8;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
 .flyer{pointer-events:none;transition:none}
 .back{padding:clamp(18px,3vw,34px);overflow:auto;display:flex;flex-direction:column;background:#fffdf8 repeating-linear-gradient(0deg,transparent 0 31px,#eef2f8 31px 32px)}
 .back h3{font:700 clamp(2rem,4vw,2.8rem)/1 Gaegu;margin:0}
