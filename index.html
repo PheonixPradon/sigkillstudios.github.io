@@ -42,10 +42,10 @@ h1{font:700 clamp(3rem,6.2vw,5.8rem)/.95 Gaegu;margin:0;letter-spacing:-.02em}
 .p2 span{left:auto;right:12px}
 .pol{transform:rotate(var(--r))}.pol:hover{transform:rotate(var(--r)) translateY(-6px)}
 .pol.lifted{visibility:hidden}
-/* one of each brush from Paint Shots, as decoration */
-.pal{pointer-events:none;height:auto}
-.nico{display:block;width:clamp(62px,4.6vw,84px);margin:30px 0 0 clamp(190px,24vw,460px)}
-.hint{position:absolute;right:2%;bottom:-6px;font:700 1.3rem Gaegu;color:#5a4ad1;transform:rotate(-3deg)}
+/* the Strongman brush stays at the bottom right of the window, like a button; it steps aside while the game is played */
+.bruno{position:fixed;right:22px;bottom:18px;width:clamp(126px,12vw,172px);height:auto;transform:rotate(5deg);z-index:10;pointer-events:none;transition:opacity .2s}
+body:has(.sheet:hover,#play:focus-visible) .bruno{opacity:0}
+.hint{position:absolute;right:2%;bottom:13%;font:700 1.3rem Gaegu;color:#5a4ad1;transform:rotate(-3deg)}
 .list{padding:30px 5vw 40px 110px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
 .list h2{font:700 2.1rem Gaegu;margin:0}.d{font:700 1.25rem Gaegu;color:#d9480f}
 .list p{margin:4px 0 10px}
@@ -83,13 +83,7 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
  .hud .bar,.hud .sh{flex:1 0 100%}}
 .sheet.full{position:fixed;inset:0;margin:0;z-index:30;display:grid;grid-template-columns:min(100vw,calc((100dvh - 52px)*16/9));place-content:center;background:#fffdf8;padding:0}
 .sheet.full::before,.sheet.full::after{display:none}.sheet.full .hud{padding-left:12px;padding-right:12px}
-@container (min-width:640px){.under{padding-left:50px;padding-right:64px}.sheet.full .under{padding-left:4px;padding-right:4px}.sheet.full .hud{top:8px;right:8px}}
-/* a brush on each corner of the frame, clear of the paint counter and the buttons */
-.sheet .pal{position:absolute;z-index:5}.sheet.full .pal{display:none}
-.echo{width:clamp(150px,13vw,200px);left:clamp(-80px,-5.2vw,-48px);top:-46px;transform:rotate(-7deg)}
-.topsy{width:clamp(140px,12vw,185px);right:clamp(-64px,-4vw,-36px);top:-62px;transform:rotate(-14deg)}
-.fizz{width:clamp(90px,9vw,125px);left:clamp(-80px,-5.2vw,-48px);bottom:-58px;transform:rotate(-8deg)}
-.bruno{width:clamp(84px,8vw,115px);right:clamp(-64px,-4vw,-36px);bottom:-66px;transform:rotate(5deg)}
+@container (min-width:640px){.sheet.full .hud{top:8px;right:8px}}
 @media(max-width:1000px){.try{grid-template-columns:1fr;padding-left:84px}.try .say{min-height:2.6em}}
 @media(max-width:700px){.try .say{min-height:3.8em}.under{gap:0 10px}.under button,.under .lv{font-size:1.05rem}.under .lv button{min-width:30px}.sheet::before,.sheet::after{display:none}.try{padding-right:14px}.sheet{margin-left:-70px;padding:8px}}
 @media(prefers-reduced-motion:reduce){.pop .medals img{animation:none}}
@@ -120,20 +114,20 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 .row{flex:none;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:14px}
 .btn{font:700 1.25rem Gaegu;background:#2c2a3a;color:#fdfbf6;border:0;border-radius:999px;padding:8px 18px;text-decoration:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 .close{position:absolute;top:10px;right:12px;font:700 1.6rem Gaegu;background:#ffd27a;border:0;border-radius:999px;width:44px;height:44px;cursor:pointer}
-@media(max-width:1250px){.fizz{left:-20px;bottom:-62px}.echo{left:-20px}.bruno{bottom:-82px}}@media(max-width:1100px){.hint{bottom:-34px}}@media(max-width:1000px){.sheet{margin-top:64px}}
+@media(max-width:1500px){.hint{right:auto;left:14%;bottom:-34px}}@media(max-width:1100px){.hint{bottom:-60px}footer{padding-bottom:170px}}
 @media(max-width:800px){
  nav{padding-left:84px;font-size:1.6rem}
  .hero,.list{grid-template-columns:1fr;padding-left:84px}footer{padding-left:84px}
  nav{flex-wrap:nowrap;align-items:center;gap:14px;padding-right:16px}.brand{font-size:1.6rem;white-space:nowrap}nav .links a{font-size:1.4rem}.p1{left:0}.p2{right:0}.meter{font-size:1.15rem;white-space:nowrap}.meter i{width:100px}
- .board{aspect-ratio:1/1.42}.p1,.p2,.p3{width:80%}.p2{top:29%}.p3{left:3%;top:59%}.pol{padding:7px 7px 32px}.pol span{font-size:1.05rem;left:8px;bottom:5px;white-space:nowrap}.hint{bottom:-14px}
- .nico{width:60px;margin:16px 0 0 50%}.echo{width:120px;left:-6px;top:-34px}.topsy{width:112px;right:-8px;top:-42px}.fizz{width:84px;left:0;bottom:-68px}.bruno{width:76px;right:0;bottom:-88px}.try{padding-bottom:110px}
+ .board{aspect-ratio:1/1.42}.p1,.p2,.p3{width:80%}.p2{top:29%}.p3{left:3%;top:59%}.pol{padding:7px 7px 32px}.pol span{font-size:1.05rem;left:8px;bottom:5px;white-space:nowrap}.hint{left:0;bottom:-18px;font-size:1.1rem}
+ .bruno{width:114px;right:10px;bottom:10px}
  .media{grid-template-columns:1fr}.sw{position:static}.shots{position:static;grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}.shots img{width:100%;height:auto}
 }
 </style></head><body>
 <nav><span class="brand">sigkill studios</span><span class="links"><a href="#hi">say hi</a></span></nav>
 <section class="hero"><div><h1>Little games,<br><span class="hl">big hearts.</span></h1>
 <p>We're Sigkill Studios. We doodle, paint and code cozy games, and right now our sketchbook is full of two new ones.</p>
-<img class="pal nico" src="img/ps-char-nico.webp" alt=""></div>
+</div>
 <div class="board" id="board">
 <button class="pol p1" data-g="kk" aria-label="Kudaketa Kakera: show details"><img src="img/kk-menu.webp" alt=""><span>out now :)</span></button>
 <button class="pol p2" data-g="pt" aria-label="Jigsaw Puzzle Pintu: show details"><img src="img/pt-cover.webp" alt=""><span>Pintu, Jan '27!</span></button>
@@ -156,8 +150,9 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 <div id="grab" hidden></div>
 <div class="pop" id="pop" hidden><div><h3></h3><div class="medals"></div><p></p><div class="do"><button class="btn" id="undo">last shot</button><button class="btn" id="retry">play again</button><button class="btn" id="next">next level</button></div></div></div></div>
 <div class="under"><span class="lv">level <button data-level="0">1</button><button data-level="1">2</button><button data-level="2">3</button></span><button id="last" disabled>last shot</button><button id="sound">sound: on</button><button id="full">full screen</button><button class="slow" id="slow" style="visibility:hidden">Cancel slow motion</button></div>
-<img class="pal fizz" src="img/ps-char-fizz.webp" alt=""><img class="pal echo" src="img/ps-char-echo.webp" alt=""><img class="pal topsy" src="img/ps-char-topsy.webp" alt=""><img class="pal bruno" src="img/ps-char-bruno.webp" alt=""></div></section>
+</div></section>
 <footer id="hi"><h2>say hi</h2><p>Questions, ideas or fan art: write to <a href="mailto:sigkillstudios@gmail.com">sigkillstudios@gmail.com</a>. We also post on <a href="https://www.youtube.com/@SigkillStudios" target="_blank" rel="noopener">YouTube</a>.</p></footer>
+<img class="pal bruno" src="img/ps-char-bruno.webp" alt="">
 
 <div class="veil" id="veil" hidden></div>
 <div class="stage" id="stage" hidden>
