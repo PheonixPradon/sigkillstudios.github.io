@@ -238,6 +238,6 @@ $("close").addEventListener("click",hide);veil.addEventListener("click",hide);
 stage.addEventListener("click",e=>{if(e.target===stage)hide()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hide();if(e.key==="Tab"&&open){const f=[...card.querySelectorAll(".back button,.back a")];if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 }</script>
-<script src="ps-game.js" defer></script>
+<script src="ps-game.js?v=2" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d6da800f771442038f7b1ce5fa163843"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

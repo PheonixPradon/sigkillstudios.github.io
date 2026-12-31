@@ -430,7 +430,7 @@ function throwPaint(x, y) {
   hud(); tell();
 }
 function hitTarget(t) {
-  t.hit = true; t.pop = 1e-4; hits++; chime(NOTE[t.note]);
+  t.hit = true; t.pop = 1e-4; hits++; if (!(clock - t.rung < .5)) chime(NOTE[t.note]);   // often already on its way, see ringAhead
   bursts.push(makeBurst(t.x, t.y, 240, 22));
   const mode = now().mode;
   if (mode === "splash") { splashPaint(t); shake(8.4); } else if (mode === "stencil") { paintStencil(t); shake(8.4); } else { revealArea(t); shake(14); }
@@ -439,6 +439,20 @@ function hitTarget(t) {
     if (isLast() && misses <= lvl().miss) { hold = near ? .3 : 0; show = {t: 0, x: t.x, y: t.y, next: 0, fin: 0}; bursts.push(makeBurst(t.x, t.y, 520, 44)); fanfare(); }
   }
   hud();
+}
+// The computer lets a sound out some time after it is asked for (about 0.05 s, over Bluetooth 0.2 s and more).
+// The flight is known, so the note of a target is asked for that much early and is heard as the paint hits.
+function ringAhead() {
+  if (!soundOn || !audio || audio.state !== "running" || frozen) return;
+  const late = soundLag(), r = rate(), n = Math.min(40, Math.ceil(((late + .02) * r + acc) / DT)), damp = 1 / (1 + DAMP * DT);
+  if (lesson() && brush && shotsLeft === SHOTS && air < .5 && air + late + .02 >= .5) return;   // the lesson is about to stop the clock
+  const ring = (t, k) => { const at = (k * DT - acc) / r - late; if (at < .02) { t.rung = clock; chime(NOTE[t.note], Math.max(0, at)); } };
+  const live = open().filter(t => !locked(t) && !(clock - t.rung < .5)); if (!live.length) return;
+  const b = brush && {...brush}, list = b && walls(), fly = shots.map(s => ({...s}));
+  for (let k = 1; k <= n; k++) {
+    if (b && !(stopAt && b.f >= stopAt)) { move(b, list); for (const t of live) if (!(clock - t.rung < .5) && showing(t, k * DT) && touches(b, t)) ring(t, k); }
+    for (const s of fly) { s.vx *= damp; s.vy *= damp; s.x += s.vx * DT; s.y += s.vy * DT; for (const t of live) if (!(clock - t.rung < .5) && showing(t, k * DT) && Math.hypot(s.x - t.x, s.y - t.y) < TARGET_R + SHOT_R) ring(t, k); }
+  }
 }
 function shake(a) { if (!calm.matches) { shakeA = a; shakeT = .32; } }
 const out = (b, m) => b.x < -m || b.y < -m || b.x > W + m || b.y > H + m;
@@ -738,7 +752,7 @@ function advance(dt) {
   if (state === "fly") {
     air += dt; if (lesson() && !frozen && brush && shotsLeft === SHOTS && air >= .5) freeze();
     const was = near; near = lookAhead(); if (near && !was) nearClock = 0; nearClock += dt; if (nearClock > 3) near = false; if (hold > 0) { hold -= dt; near = true; }
-    acc += dt * rate(); while (acc >= DT) { step(); acc -= DT; }
+    acc += dt * rate(); while (acc >= DT) { step(); acc -= DT; } ringAhead();
     if (!brush && !shots.length) {
       if (!jobs.length && !show && !drops.length && !clouds.length) { wait += dt; if (wait > .45) endTurn(); }
     }
@@ -750,7 +764,7 @@ function advance(dt) {
   if (state !== "load") draw(dt, acc / DT);
 }
 function wake() { if (!raf && ready && seen && !document.hidden) raf = requestAnimationFrame(frame); }
-document.addEventListener("visibilitychange", wake);
+document.addEventListener("visibilitychange", () => { wake(); if (audio) document.hidden ? audio.suspend() : audio.resume(); });
 
 /* ---------- mouse, touch and keys ---------- */
 const toGame = e => { const r = view.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H, k: W / r.width}; };
@@ -814,14 +828,16 @@ view.addEventListener("keydown", e => {
 let audio = null, soundOn = true;   // on from the start; browsers allow sound only after the first press
 function wakeAudio() {
   if (!soundOn) return;
-  if (!audio) { audio = new (window.AudioContext || window.webkitAudioContext)(); if (navigator.audioSession) navigator.audioSession.type = "playback"; }
+  if (!audio) { audio = new (window.AudioContext || window.webkitAudioContext)(); if (navigator.audioSession) navigator.audioSession.type = "playback";
+    const hum = audio.createConstantSource(), g = audio.createGain(); g.gain.value = 1e-5; hum.connect(g).connect(audio.destination); hum.start(); }   // far below hearing: keeps the sound output awake, so no note waits for it
   if (audio.state !== "running") audio.resume();
 }
 ["pointerdown", "pointerup", "keydown"].forEach(n => root.addEventListener(n, wakeAudio, true));
+const soundLag = () => clamp((audio.outputLatency || (audio.baseLatency || .01) + .02) - .024, 0, .35);   // the picture itself is a frame late
 function tone(f, at, len, vol) {
-  [[1, 1], [2, .25], [3, .12]].forEach(([m, a]) => { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + at; o.frequency.value = f * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * a, t + .008); g.gain.exponentialRampToValueAtTime(.0005, t + len); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len); });
+  [[1, 1], [2, .25], [3, .12]].forEach(([m, a]) => { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + at; o.frequency.value = f * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * a, t + .004); g.gain.exponentialRampToValueAtTime(.0005, t + len); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len); });
 }
-function chime(f) { if (soundOn && audio) tone(f, 0, .9, .32); }
+function chime(f, at = 0) { if (soundOn && audio) tone(f, at, .9, .32); }
 function thud() { if (soundOn && audio) tone(150, 0, .16, .2); }
 function fanfare() { if (soundOn && audio) [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, .15 + i * .13, 1.2, .16)); }
 bSound.addEventListener("click", () => { soundOn = !soundOn; wakeAudio(); bSound.textContent = soundOn ? "sound: on" : "sound: off"; if (soundOn) chime(NOTE[2]); });
