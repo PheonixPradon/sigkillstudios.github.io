@@ -47,15 +47,51 @@ h1{font:700 clamp(3rem,6.2vw,5.8rem)/.95 Gaegu;margin:0;letter-spacing:-.02em}
 .nico{position:absolute;right:7%;bottom:7%;width:clamp(70px,6.3vw,90px)}
 .list,footer{position:relative}
 .topsy{position:absolute;width:clamp(170px,15vw,220px);right:7vw;bottom:-20px;transform:rotate(14deg)}
-.bruno{position:absolute;width:clamp(100px,10vw,140px);right:9vw;bottom:26px;transform:rotate(5deg)}
-.fizz{position:absolute;width:clamp(90px,9vw,125px);right:23vw;bottom:36px;transform:rotate(-8deg)}
+.bruno{position:absolute;width:clamp(100px,10vw,140px);right:9vw;bottom:44px;transform:rotate(5deg)}
 .hint{position:absolute;right:2%;bottom:-6px;font:700 1.3rem Gaegu;color:#5a4ad1;transform:rotate(-3deg)}
 .list{padding:30px 5vw 40px 110px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
 .list h2{font:700 2.1rem Gaegu;margin:0}.d{font:700 1.25rem Gaegu;color:#d9480f}
 .list p{margin:4px 0 10px}
 .more{font:700 1.3rem Gaegu;color:#2c2a3a;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:44px}
-footer{padding:30px 5vw 150px 110px}
+footer{padding:30px 5vw 50px 110px}
 footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
+
+/* a level of Paint Shots (ps-game.js) */
+.try{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,2fr);gap:4vw;align-items:center;padding:50px 5vw 70px 110px}
+.try h2{font:700 clamp(2.2rem,4vw,3.2rem)/1 Gaegu;margin:0}.try p{max-width:34ch}
+.try .say{font:700 1.35rem/1.25 Gaegu;color:#d9480f;min-height:3.8em;margin:14px 0 0}
+.sheet{position:relative;background:#fff;padding:12px;box-shadow:0 14px 30px -14px rgba(0,0,0,.4);container-type:inline-size}
+.sheet::before,.sheet::after{content:"";position:absolute;top:-12px;width:90px;height:24px;background:rgba(255,210,122,.75);z-index:4;pointer-events:none}
+.sheet::before{left:-14px;transform:rotate(-35deg)}.sheet::after{right:-14px;transform:rotate(35deg)}
+.cv{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#e3dcca}
+.cv canvas{display:block;width:100%;height:100%}.cv canvas:focus-visible{outline-offset:-5px}
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:0 4px 8px;font:700 1.15rem/1.2 Gaegu;color:#6e4740}
+.hud .pc{color:#805fad}.hud .bar{flex:1 1 70px;height:12px;border-radius:99px;border:2px solid #9475c2;background:#fff7eb;overflow:hidden}
+.hud .bar b{display:block;height:100%;width:0;background:#bd9ee6;transition:width .4s}
+.under{display:flex;flex-wrap:wrap;gap:0 18px;padding:4px 4px 0}
+.under button{font:700 1.15rem/1 Gaegu;color:#2c2a3a;background:none;border:0;padding:0 2px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.under button:disabled{opacity:.4;cursor:default}
+.under .lv{font:700 1.15rem/44px Gaegu;color:#6e4740}.under .lv button{min-width:36px;text-decoration:none}.under .lv button[aria-pressed=true]{color:#d9480f;text-decoration:underline}
+#grab{position:absolute;width:20%;height:20%;padding:24px;margin:-24px;box-sizing:content-box;touch-action:none;cursor:grab;z-index:1}
+@media(pointer:fine){#grab{padding:0;margin:0}}
+.under .slow{margin-left:auto;color:#6f4ea3}
+.pop{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:1cqw;background:linear-gradient(rgba(255,253,248,0),rgba(255,253,248,.55));cursor:default;z-index:3}
+.pop>div{background:#fffdf8;border-radius:22px;padding:2cqw 4cqw;box-shadow:0 14px 34px -12px rgba(0,0,0,.5);max-width:86cqw}
+.pop h3{font:700 clamp(1.7rem,7cqw,4rem)/1 Gaegu;color:#d9480f;margin:0}.pop p{margin:.3em auto;line-height:1.3;max-width:none}
+.pop .medals{display:flex;justify-content:center;gap:1.5cqw}.pop .medals img{width:clamp(38px,9cqw,84px);height:auto;animation:medal .4s both}
+@keyframes medal{from{opacity:0;transform:scale(2)}}
+.pop .do{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+@container (min-width:640px){
+ .hud{position:absolute;z-index:2;top:20px;right:20px;width:18%;padding:5px 12px 6px;gap:0 8px;justify-content:space-between;background:rgba(255,247,235,.92);border:3px solid #f5b399;border-radius:18px;font-size:clamp(.85rem,1.9cqw,1.2rem);pointer-events:none}
+ .hud .bar,.hud .sh{flex:1 0 100%}}
+.sheet.full{position:fixed;inset:0;margin:0;z-index:30;display:grid;grid-template-columns:min(100vw,calc((100dvh - 52px)*16/9));place-content:center;background:#fffdf8;padding:0}
+.sheet.full::before,.sheet.full::after{display:none}.sheet.full .hud{padding-left:12px;padding-right:12px}
+@container (min-width:640px){.under{padding-left:50px}.sheet.full .under{padding-left:4px}.sheet.full .hud{top:8px;right:8px}}
+.fizz{position:absolute;width:clamp(90px,9vw,125px);left:clamp(-80px,-5.2vw,-48px);bottom:-58px;transform:rotate(-8deg);z-index:5}
+.full .fizz{display:none}
+@media(max-width:1000px){.try{grid-template-columns:1fr;padding-left:84px}.try .say{min-height:2.6em}}
+@media(max-width:700px){.try .say{min-height:3.8em}.under{gap:0 10px}.under button,.under .lv{font-size:1.05rem}.under .lv button{min-width:30px}.sheet::before,.sheet::after{display:none}.try{padding-right:14px}.sheet{margin-left:-70px;padding:8px}}
+@media(prefers-reduced-motion:reduce){.pop .medals img{animation:none}}
 
 /* flip card */
 .veil{position:fixed;inset:0;background:rgba(44,42,58,.45);backdrop-filter:blur(2px);opacity:0;transition:opacity .35s;z-index:20}
@@ -83,13 +119,13 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 .row{flex:none;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:14px}
 .btn{font:700 1.25rem Gaegu;background:#2c2a3a;color:#fdfbf6;border:0;border-radius:999px;padding:8px 18px;text-decoration:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 .close{position:absolute;top:10px;right:12px;font:700 1.6rem Gaegu;background:#ffd27a;border:0;border-radius:999px;width:44px;height:44px;cursor:pointer}
-@media(max-width:1100px){.hint{bottom:-34px}.nico{width:66px;right:20px;bottom:-140px}footer{padding-bottom:150px}.bruno{width:100px;right:24px;bottom:24px}.fizz{width:92px;right:170px;bottom:36px}}
+@media(max-width:1250px){.fizz{left:auto;right:16px;bottom:-62px}}@media(max-width:1100px){.hint{bottom:-34px}.nico{width:66px;right:20px;bottom:-140px}footer{padding-bottom:150px}.bruno{width:100px;right:24px;bottom:24px}}
 @media(max-width:800px){
  nav{padding-left:84px;font-size:1.6rem}
  .hero,.list{grid-template-columns:1fr;padding-left:84px}footer{padding-left:84px}
- nav{flex-wrap:nowrap;align-items:center;gap:14px;padding-right:16px}.brand{font-size:1.6rem;white-space:nowrap}nav .links a{font-size:1.4rem}.p1{left:0}.p2{right:0}
+ nav{flex-wrap:nowrap;align-items:center;gap:14px;padding-right:16px}.brand{font-size:1.6rem;white-space:nowrap}nav .links a{font-size:1.4rem}.p1{left:0}.p2{right:0}.meter{font-size:1.15rem;white-space:nowrap}.meter i{width:100px}
  .board{aspect-ratio:1/1.42}.p1,.p2,.p3{width:80%}.p2{top:29%}.p3{left:3%;top:59%}.pol{padding:7px 7px 32px}.pol span{font-size:1.05rem;left:8px;bottom:5px;white-space:nowrap}.hint{bottom:-14px}
- .echo{width:200px;margin-top:20px}.nico{width:52px;right:20px;bottom:-93px}.topsy{width:150px;right:20px;bottom:4px}.fizz{width:84px;right:150px}
+ .echo{width:200px;margin-top:20px}.nico{width:52px;right:20px;bottom:-93px}.topsy{width:150px;right:20px;bottom:4px}.fizz{width:84px;left:auto;right:10px;bottom:-84px}.try{padding-bottom:90px}
  .media{grid-template-columns:1fr}.sw{position:static}.shots{position:static;grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}.shots img{width:100%;height:auto}
 }
 </style></head><body>
@@ -110,7 +146,18 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 <div><h2>Jigsaw Puzzle Pintu</h2><span class="d">Jan 2027</span><p>Swap tiles to reveal 100 scenes inspired by China.</p><button class="more" data-g="pt">take a look</button></div>
 <div><h2>Paint Shots</h2><span class="d">Jan 2027</span><p>Slingshot a tiny paintbrush across a blank canvas to uncover hidden paintings.</p><button class="more" data-g="ps">take a look</button></div>
 </section>
-<footer id="hi"><img class="pal fizz" src="img/ps-char-fizz.webp" alt=""><img class="pal bruno" src="img/ps-char-bruno.webp" alt=""><h2>say hi</h2><p>Questions, ideas or fan art: write to <a href="mailto:sigkillstudios@gmail.com">sigkillstudios@gmail.com</a>. We also post on <a href="https://www.youtube.com/@SigkillStudios" target="_blank" rel="noopener">YouTube</a>.</p></footer>
+<section class="try" id="try"><div><h2>try it: play three levels</h2>
+<p>Press in the box, pull Nico the paintbrush back and let go. In the air, throw paint at the targets you would miss. The first level shows you how.</p>
+<p>Then hit the crank to unlock targets in a Wild Cuts stencil, and turn a wall yourself in Golden Hour. Miss nothing for three stars.</p>
+<p class="say" id="say" aria-live="polite">Loading the canvas…</p></div>
+<div class="sheet" id="game">
+<div class="hud"><span>Painting</span><span class="pc" id="pct">0%</span><span class="bar"><b id="bar"></b></span><span class="sh" id="shots">Shots x 3</span></div>
+<div class="cv"><canvas id="play" width="1280" height="720" tabindex="0" role="application" aria-label="A level of Paint Shots. Press space to place the brush, arrow keys to aim, space to launch, and space again in the air to use the brush. On the level with a turning wall, T turns it."></canvas>
+<div id="grab" hidden></div>
+<div class="pop" id="pop" hidden><div><h3></h3><div class="medals"></div><p></p><div class="do"><button class="btn" id="undo">last shot</button><button class="btn" id="retry">play again</button><button class="btn" id="next">next level</button></div></div></div></div>
+<div class="under"><span class="lv">level <button data-level="0">1</button><button data-level="1">2</button><button data-level="2">3</button></span><button id="last" disabled>last shot</button><button id="sound">sound: on</button><button id="full">full screen</button><button class="slow" id="slow" style="visibility:hidden">Cancel slow motion</button></div>
+<img class="pal fizz" src="img/ps-char-fizz.webp" alt=""></div></section>
+<footer id="hi"><img class="pal bruno" src="img/ps-char-bruno.webp" alt=""><h2>say hi</h2><p>Questions, ideas or fan art: write to <a href="mailto:sigkillstudios@gmail.com">sigkillstudios@gmail.com</a>. We also post on <a href="https://www.youtube.com/@SigkillStudios" target="_blank" rel="noopener">YouTube</a>.</p></footer>
 
 <div class="veil" id="veil" hidden></div>
 <div class="stage" id="stage" hidden>
@@ -198,4 +245,5 @@ $("close").addEventListener("click",hide);veil.addEventListener("click",hide);
 stage.addEventListener("click",e=>{if(e.target===stage)hide()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hide();if(e.key==="Tab"&&open){const f=[...card.querySelectorAll(".back button,.back a")];if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 }</script>
+<script src="ps-game.js" defer></script>
 </body></html>
