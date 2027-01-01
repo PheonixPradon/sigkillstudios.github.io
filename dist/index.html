@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-H4+vAdlljfzIzCawNz7O2itiyyCxbLb2/Wn4kyCRSCI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oQrlAroX1si6i9y3QzZwmH7cOVmQqQ6QSGdorivgXW8=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Sigkill Studios</title>
 <meta name="description" content="Sigkill Studios is a small indie studio making cozy games: Kudaketa Kakera (out now on Google Play), Jigsaw Puzzle Pintu (Jan 2027) and Paint Shots (Jan 2027).">
 <meta name="author" content="Sigkill Studios">
@@ -50,7 +50,6 @@ footer{position:relative}
 .list h2{font:700 2.1rem Gaegu;margin:0}.d{font:700 1.25rem Gaegu;color:#d9480f}
 .list p{margin:4px 0 10px}
 .more{font:700 1.3rem Gaegu;color:#2c2a3a;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:44px}
-.list button.more{margin-right:22px}.trailer{display:inline-flex;align-items:center;vertical-align:top}
 footer{padding:30px 5vw 90px 110px}
 footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 
@@ -138,9 +137,9 @@ footer h2{font:700 2.1rem Gaegu;margin:0}footer a{color:#d9480f;font-weight:600}
 </div></section>
 
 <section class="list" id="games">
-<div><h2>Kudaketa Kakera</h2><span class="d">on Google Play</span><p>Calm jigsaw puzzles inspired by Japanese art.</p><button class="more" data-g="kk">take a look</button><a class="more trailer" href="https://www.youtube.com/watch?v=0CLY_97EJIM" target="_blank" rel="noopener" aria-label="Kudaketa Kakera: watch the trailer on YouTube">watch the trailer</a></div>
-<div><h2>Jigsaw Puzzle Pintu</h2><span class="d">Jan 2027</span><p>Swap tiles to reveal 100 scenes inspired by China.</p><button class="more" data-g="pt">take a look</button><a class="more trailer" href="https://www.youtube.com/watch?v=Krn5vN0AaaU" target="_blank" rel="noopener" aria-label="Jigsaw Puzzle Pintu: watch the trailer on YouTube">watch the trailer</a></div>
-<div><h2>Paint Shots</h2><span class="d">Jan 2027</span><p>Slingshot a tiny paintbrush across a blank canvas to uncover hidden paintings.</p><button class="more" data-g="ps">take a look</button><a class="more trailer" href="https://www.youtube.com/watch?v=YzkHvFrBGj8" target="_blank" rel="noopener" aria-label="Paint Shots: watch the trailer on YouTube">watch the trailer</a></div>
+<div><h2>Kudaketa Kakera</h2><span class="d">on Google Play</span><p>Calm jigsaw puzzles inspired by Japanese art.</p><button class="more" data-g="kk">take a look</button></div>
+<div><h2>Jigsaw Puzzle Pintu</h2><span class="d">Jan 2027</span><p>Swap tiles to reveal 100 scenes inspired by China.</p><button class="more" data-g="pt">take a look</button></div>
+<div><h2>Paint Shots</h2><span class="d">Jan 2027</span><p>Slingshot a tiny paintbrush across a blank canvas to uncover hidden paintings.</p><button class="more" data-g="ps">take a look</button></div>
 </section>
 <section class="try" id="try"><div><h2>try it: play three levels</h2>
 <p>Press in the box, pull Nico the paintbrush back and let go. In the air, throw paint at the targets you would miss. The first level shows you how.</p>
@@ -166,14 +165,15 @@ const games={
  kk:{name:"Kudaketa Kakera",status:"out now on Google Play",
   desc:"Our first game. Relax with calm jigsaw puzzles inspired by Japanese art, nature and culture: misty rivers, shrines by the sea and old temples.",
   shots:[["img/jp-boats.webp","Boats on a misty river"],["img/jp-green.webp","A shrine gate standing in the sea"],["img/jp-temple.webp","An old temple at sunset"]],
-  video:"FxiL_iJYZpc",link:["Get it on Google Play","https://play.google.com/store/apps/details?id=com.sigkillstudios.jigsawpuzzle"],policy:"jpkk-privacy-policy.html"},
+  video:"0CLY_97EJIM",link:["Get it on Google Play","https://play.google.com/store/apps/details?id=com.sigkillstudios.jigsawpuzzle"],policy:"jpkk-privacy-policy.html"},
  pt:{name:"Jigsaw Puzzle Pintu",status:"out Jan 2027",
   desc:"A red sail catches the morning light. A panda peeks through bamboo. Each picture starts as 32 shuffled tiles: swap them to reveal 100 scenes inspired by China, against the clock or at your own pace in Zen Mode.",
   shots:[["img/pt-red-sail.webp","A red-sailed boat on a misty river"],["img/pt-panda.webp","A panda peeking through bamboo"],["img/pt-lion-dance.webp","A lion dance costume and drum"]],
-  policy:"pintu-privacy-policy.html"},
+  video:"Krn5vN0AaaU",policy:"pintu-privacy-policy.html"},
  ps:{name:"Paint Shots",status:"out Jan 2027",
   desc:"You're a very small, very brave paintbrush. Pull back the slingshot, fling yourself across a blank canvas and splash through targets to uncover the painting hiding underneath.",
-  shots:[["img/ps-painting-30.webp","Old bicycle under climbing vines","50% 85%"],["img/ps-teddy.webp","A teddy bear in warm sunlight","72% 55%"],["img/ps-painting-53.webp","Cottage by an autumn lake"]],policy:"paintshots-privacy-policy.html"}
+  shots:[["img/ps-painting-30.webp","Old bicycle under climbing vines","50% 85%"],["img/ps-teddy.webp","A teddy bear in warm sunlight","72% 55%"],["img/ps-painting-53.webp","Cottage by an autumn lake"]],
+  video:"YzkHvFrBGj8",policy:"paintshots-privacy-policy.html"}
 };
 const $=id=>document.getElementById(id);
 const veil=$("veil"),stage=$("stage"),card=$("card"),body=$("body");
